@@ -1,1 +1,10 @@
-# Numerical-data-used-in-the-paper-Safe-Merging-of-Aircraft-Flows-in-Multi-Route-Schemes-
+This repo contains numerical data of some large international airports (to be updated). The data are used in modelling different variants of the problem of safe merging of aircraft flows. Typically, the problem is solved for a certain area around a given airport, the so-called terminal maneuvering area (TMA) or approach zone (different terminology may be used in papers). 
+
+The TMA consists of routes starting from specified entry points to the TMA and ending at some final point (a beginning of a glide path or a runway threshold). Essentially, a route is a sequence of schemes defining an aircraft motion. Now, the following schemes are considered: linear segments, path alignments, point-merge schemes, holding areas. A scheme geometry is described by checkpoints. Adjacent schemes are connected to each other with a common checkpoint, which is the end point of the previous scheme and the start point of the next one.  
+  
+A checkpoint has spatial coordinates in global (for example, geodetic) or local (for example, topocentric) coordinate system. Also, a checkpoint has restrictions on velocity and altitude of aircraft passing this point.
+
+Aircraft may enter a TMA from some specified directions and, further, move along some routes starting at the corresponding entry point and passing some schemes reachable from this point. Each such a direction together with the entry and final points and all possible routes of aircraft passage is called an aircraft flow. Description of each flow includes also some nominal route (a list of contiguous checkpoints and velocities at these points), which is used by aircraft in this flow in the case of absence of air-traffic controller's directions. Also, each flow has some description of its air-traffic density (how often aircraft appear in this flow). It is used during modelling for generating random aircraft ensembles.
+
+
+Each airport is described by a set of text files: a file with a description of checkpoints, a file with a description of schemes, and a file with a description of flows. The route folder of the repo contains text files with formats of each description. Each subfolder of the repo contains description files of an airport.
